@@ -1,0 +1,7 @@
+# Individual Contribution Log
+
+## Daniel Gathinwa Mwangi — Full-Stack Engineer (Solo Capstone)
+- **Domain & Database Architecture (`api/prisma/`):** Designed the 8-model relational PostgreSQL schema (`User`, `Category`, `Tool`, `LoanRequest`, `Workstation`, `Reservation`, `ToolReview`, `RepairLog`) with strict enums (`Role`, `LoanStatus`, `ReservationStatus`), historical loan snapshots, and idempotent upsert seed scripts.
+- **Backend API, Auth & Transactions (`api/src/`):** Built modular NestJS controllers, DTO validation pipes, JWT authentication, and `@Roles('ADMIN')` guards. Implemented Prisma `$transaction` inventory locking for tool loans, pure server-side late fee calculation (`late-fee-calculator.ts`), two-sided interval overlap conflict checks for workstation reservations, and community SDG 12 impact aggregation endpoints.
+- **Frontend State & UI (`client/src/`):** Built the responsive React + Tailwind CSS v4 interface, `AuthContext`, `ProjectKitContext` (`useReducer` + `localStorage` persistence + guest-to-user merge on login), debounced search, protected routes, and the Steward Admin Portal.
+- **Automated Testing & Production Deployment (`api/test/`, `DEPLOYMENT.md`):** Authored unit tests for late fee calculations and mocked-Prisma booking conflict detection alongside Supertest E2E tests covering RBAC (`403`) and double-booking (`409`), and deployed the full stack across Render and Vercel.
