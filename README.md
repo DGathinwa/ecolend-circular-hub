@@ -3,8 +3,9 @@
 EcoLend is a full-stack circular economy platform where community members borrow precision repair tools, reserve shared makerspace workbenches, and log verified repairs to measure real carbon and e-waste savings.
 
 ## Live Production URLs
-- **Frontend (Vercel):** `https://ecolend-circular-hub.vercel.app` *(update with your live Vercel URL)*
-- **Backend API (Render):** `https://ecolend-api.onrender.com` *(update with your live Render URL)*
+- **Frontend (Vercel):** https://ecolend-hub.vercel.app
+- **Backend API (Render):** https://ecolend-db.onrender.com
+- **Live Catalog Endpoint:** https://ecolend-db.onrender.com/tools
 - **Demo Steward (Admin) Login:** `steward@ecolend.org` / `Admin123!`
 - **Demo Maker (Patron) Login:** `maker@ecolend.org` / `Patron123!`
 
@@ -30,3 +31,10 @@ EcoLend is a full-stack circular economy platform where community members borrow
 ## Local Setup Instructions
 
 ### 1. Backend (`api/`)
+```bash
+cd api
+npm install
+cp .env.example .env   # Configure DATABASE_URL and JWT_SECRET
+npx prisma migrate deploy
+npx prisma db seed
+npm run start:dev
